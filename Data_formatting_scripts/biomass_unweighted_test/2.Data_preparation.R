@@ -1,0 +1,143 @@
+################################################################################
+##########################    Data preparation   ###############################
+################################################################################
+
+library(dplyr)
+library(tidyr)
+library(brms)
+library(corrplot)
+library(car)
+
+rm(list = ls())
+#------------------------------------------------------------------------------
+setwd("~/GitHub/PlanktonRUE-Project/Data_formatting_scripts/biomass_unweighted_test/RDATA")
+load('plankton_RUE_data6_261122.RDATA')
+### remove species biomass ....................................................
+plankton_RUE_data7 <- plankton_RUE_data6 %>% select(-(c(16:84, 113:152))) #remove species biomass info
+
+#### check distribution of variables ...........................................
+#response
+# hist(plankton_RUE_data7$genus_richness)
+# hist(plankton_RUE_data7$phyto_FEve_PD)
+# hist(plankton_RUE_data7$phyto_FDis_PD)
+# hist(plankton_RUE_data7$phyto_FEve_ZD)
+# hist(plankton_RUE_data7$phyto_FDis_ZD)
+# hist(plankton_RUE_data7$phyto_FEve_PRUE)
+# hist(plankton_RUE_data7$phyto_FDis_PRUE)
+# hist(plankton_RUE_data7$phyto_FEve_ZRUE)
+# hist(plankton_RUE_data7$phyto_FDis_ZRUE)
+# hist(plankton_RUE_data7$cyano_count)
+# hist(plankton_RUE_data7$species_richness)
+# hist(plankton_RUE_data7$zoo_FEve)
+# hist(plankton_RUE_data7$zoo_FDis)
+# hist(plankton_RUE_data7$log_RUE_A_P)
+# hist(plankton_RUE_data7$log_RUE_A_N)
+# hist(plankton_RUE_data7$log_RUE_zooplankton)
+
+
+#predictors
+# hist(plankton_RUE_data7$Temperature)
+# hist(plankton_RUE_data7$Salinity)
+# hist(plankton_RUE_data7$pH)
+
+# hist(plankton_RUE_data7$CWM_log_Biovolume)
+# hist(sqrt(plankton_RUE_data7$TotalPhosphorus_unfiltered))
+# hist(log(plankton_RUE_data7$TotalNitrogen_unfiltered))
+
+# plankton_RUE_data7$MaxDepth <- as.factor(plankton_RUE_data7$MaxDepth)
+
+# hist(plankton_RUE_data7$MinDepth)
+# hist(plankton_RUE_data7$MaxDepth)
+# hist(plankton_RUE_data7$DOY)
+# hist(plankton_RUE_data7$daylight_hours)
+# hist(plankton_RUE_data7$Zooplankton_MaxDepth)
+
+# plankton_RUE_data7$Zooplankton_MaxDepth <- as.factor(plankton_RUE_data7$Zooplankton_MaxDepth)
+
+#test skewness
+# library(moments)
+# skewness(log(plankton_RUE_data7$RUE_C_N))
+# skewness(sqrt(plankton_RUE_data7$MaxDepth))
+
+plankton_RUE_data8 <- plankton_RUE_data7
+
+save(plankton_RUE_data8, file = 'plankton_RUE_data8_261122.RDATA')
+
+#### make everything scaled .................................
+load('plankton_RUE_data8_261122.RDATA')
+
+plankton_RUE_data_scaled <- plankton_RUE_data8 %>%
+  mutate(across(c(Temperature, Salinity, pH, TotalNitrogen_unfiltered, 
+                  MaxDepth, Zooplankton_MaxDepth, daylight_hours),
+                ~ as.numeric(scale(.))))
+
+save(plankton_RUE_data_scaled, file = 'plankton_RUE_data_scaled_261122.RDATA')
+
+plankton_RUE_data_scaled_Zdiv <- plankton_RUE_data8 %>%
+  mutate(across(c(Temperature, Salinity, pH, TotalNitrogen_unfiltered, 
+                  MaxDepth, Zooplankton_MaxDepth, daylight_hours,
+                  genus_richness, phyto_FEve_ZD, phyto_FDis_ZD,
+                  cyano_count),
+                ~ as.numeric(scale(.))))
+
+save(plankton_RUE_data_scaled_Zdiv, file = 'plankton_RUE_data_scaled_Zdiv_261122.RDATA')
+
+plankton_RUE_data_scaled_RUE <- plankton_RUE_data8 %>%
+  mutate(across(c(Temperature, Salinity, pH, TotalNitrogen_unfiltered, 
+                  MaxDepth, Zooplankton_MaxDepth, daylight_hours,
+                  genus_richness, 
+                  phyto_FEve_PRUE, phyto_FDis_PRUE, phyto_FEve_ZRUE, phyto_FDis_ZRUE, cyano_count,
+                  species_richness, zoo_FEve, zoo_FDis),
+                ~ as.numeric(scale(.))))
+
+save(plankton_RUE_data_scaled_RUE, file = 'plankton_RUE_data_scaled_RUE_261122.RDATA')
+
+#Correlation -------------------------------------------------------
+load('plankton_RUE_data_scaled_261122.RDATA')
+#check multicollinearity#.................................................
+
+plankton_RUE_data_scaled$MaxDepth <- as.numeric(plankton_RUE_data_scaled$MaxDepth)
+plankton_RUE_data_scaled$Zooplankton_MaxDepth <- as.numeric(plankton_RUE_data_scaled$Zooplankton_MaxDepth)
+data <- plankton_RUE_data_scaled %>% select(genus_richness,
+                                            phyto_FEve_PD, phyto_FDis_PD, 
+                                            phyto_FEve_ZD, phyto_FDis_ZD,
+                                            phyto_FEve_PRUE, phyto_FDis_PRUE,
+                                            phyto_FEve_ZRUE, phyto_FDis_ZRUE, 
+                                            cyano_count,
+                                            species_richness, 
+                                            zoo_FEve, zoo_FDis, 
+                                            Temperature, Salinity, pH, 
+                                            TotalNitrogen_unfiltered, TotalPhosphorus_unfiltered,
+                                            daylight_hours, Zooplankton_MaxDepth, MaxDepth,
+                                            log_RUE_B_P, log_RUE_B_N, log_RUE_zooplankton)%>%
+  
+  rename(
+    "Phytoplankton Genus Richness" = genus_richness,
+    "PD Phytoplankton FEve" = phyto_FEve_PD,
+    "PD Phytoplankton FDis" = phyto_FDis_PD,
+    "ZD Phytoplankton FEve" = phyto_FEve_ZD,
+    "ZD Phytoplankton FDis" = phyto_FDis_ZD,
+    "PRUE Phytoplankton FEve" = phyto_FEve_PRUE,
+    "PRUE Phytoplankton FDis" = phyto_FDis_PRUE,
+    "ZRUE Phytoplankton FEve" = phyto_FEve_ZRUE,
+    "ZRUE Phytoplankton FDis" = phyto_FDis_ZRUE,
+    "Cyanobacteria Dominance" = cyano_count,
+    "Zooplankton Species Richness" = species_richness,
+    "Zooplankton FEve" = zoo_FEve,
+    "Zooplankton FDis" = zoo_FDis,
+    "Nitrogen concentrations" = TotalNitrogen_unfiltered,
+    "Phosphorus concentrations" = TotalPhosphorus_unfiltered,
+    "Daylight Hours" = daylight_hours,
+    "Phytoplankton Depth" = MaxDepth,
+    "Zooplankton Depth" = Zooplankton_MaxDepth,
+    "RUE per P" = log_RUE_B_P,
+    "RUE per N" = log_RUE_B_N,
+    "Zooplankton RUE" = log_RUE_zooplankton
+  )
+
+cor_mat <- cor(data)
+
+#plot
+corrplot(cor_mat, method= "circle", type="lower", addCoef.col = "black", 
+         tl.col = "black",number.cex = 0.9, tl.cex = 0.8)  
+

@@ -1,0 +1,100 @@
+========================================
+ Model Summary - phytoRUEN_CD_PI 
+========================================
+
+ Family: gaussian 
+  Links: mu = identity; sigma = identity 
+Formula: log_RUE_B_N ~ Temperature + I(Temperature^2) + Salinity + I(Salinity^2) + pH + I(pH^2) + MaxDepth + I(MaxDepth^2) + TotalNitrogen_unfiltered + I(TotalNitrogen_unfiltered^2) + daylight_hours + I(daylight_hours^2) + genus_richness * (Temperature + Salinity + TotalNitrogen_unfiltered) + phyto_FEve_PRUE * (Temperature + Salinity + TotalNitrogen_unfiltered) + phyto_FDis_PRUE * (Temperature + Salinity + TotalNitrogen_unfiltered) + cyano_count * (Temperature + Salinity + TotalNitrogen_unfiltered) + species_richness * (Temperature + Salinity + TotalNitrogen_unfiltered) + zoo_FEve * (Temperature + Salinity + TotalNitrogen_unfiltered) + zoo_FDis * (Temperature + Salinity + TotalNitrogen_unfiltered) + (1 | Year) + (1 | Site_Id) 
+   Data: plankton_RUE_data_scaled_RUE (Number of observations: 928) 
+  Draws: 4 chains, each with iter = 4000; warmup = 2000; thin = 1;
+         total post-warmup draws = 8000
+
+Multilevel Hyperparameters:
+~Site_Id (Number of levels: 27) 
+              Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
+sd(Intercept)     1.66      0.24     1.26     2.20 1.00     2163     3750
+
+~Year (Number of levels: 22) 
+              Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
+sd(Intercept)     0.51      0.10     0.36     0.73 1.00     2743     4601
+
+Regression Coefficients:
+                                          Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
+Intercept                                     1.86      0.34     1.19     2.53 1.00     1341     2681
+Temperature                                  -0.36      0.05    -0.46    -0.27 1.00     8520     5712
+ITemperatureE2                                0.19      0.02     0.14     0.23 1.00     8673     6341
+Salinity                                      0.48      0.13     0.23     0.73 1.00     4230     5538
+ISalinityE2                                  -0.15      0.04    -0.23    -0.06 1.00     6027     6119
+pH                                            0.18      0.02     0.13     0.23 1.00    11036     6660
+IpHE2                                         0.04      0.01     0.02     0.07 1.00    10004     6453
+MaxDepth                                     -0.12      0.04    -0.21    -0.04 1.00     8946     7007
+IMaxDepthE2                                   0.03      0.01     0.01     0.05 1.00     9933     7023
+TotalNitrogen_unfiltered                      0.03      0.04    -0.04     0.10 1.00    10347     6581
+ITotalNitrogen_unfilteredE2                  -0.03      0.02    -0.06     0.00 1.00    10611     6762
+daylight_hours                                0.07      0.02     0.03     0.12 1.00     8540     6248
+Idaylight_hoursE2                            -0.03      0.01    -0.05    -0.02 1.00    10098     6635
+genus_richness                                0.18      0.04     0.11     0.25 1.00     8520     6444
+phyto_FEve_PRUE                               0.01      0.09    -0.17     0.19 1.00     8393     6053
+phyto_FDis_PRUE                               0.04      0.03    -0.02     0.09 1.00     9168     6589
+cyano_count                                   0.02      0.03    -0.05     0.08 1.00     9291     6499
+species_richness                             -0.02      0.02    -0.07     0.03 1.00    10220     6364
+zoo_FEve                                     -0.01      0.02    -0.05     0.03 1.00    10971     6719
+zoo_FDis                                     -0.00      0.02    -0.05     0.04 1.00    10027     6635
+Temperature:genus_richness                   -0.04      0.03    -0.11     0.02 1.00     7740     6145
+Salinity:genus_richness                      -0.02      0.03    -0.08     0.04 1.00    11336     5914
+TotalNitrogen_unfiltered:genus_richness       0.04      0.03    -0.02     0.10 1.00    11046     6187
+Temperature:phyto_FEve_PRUE                   0.16      0.07     0.03     0.29 1.00     7555     6018
+Salinity:phyto_FEve_PRUE                     -0.03      0.10    -0.22     0.16 1.00     9788     6706
+TotalNitrogen_unfiltered:phyto_FEve_PRUE      0.17      0.09     0.00     0.34 1.00     8030     5949
+Temperature:phyto_FDis_PRUE                   0.11      0.03     0.06     0.16 1.00     9114     6452
+Salinity:phyto_FDis_PRUE                     -0.07      0.03    -0.13    -0.02 1.00     8738     6612
+TotalNitrogen_unfiltered:phyto_FDis_PRUE     -0.02      0.03    -0.07     0.04 1.00     8449     6332
+Temperature:cyano_count                       0.03      0.04    -0.05     0.11 1.00     8335     6275
+Salinity:cyano_count                          0.19      0.03     0.13     0.25 1.00     8236     6218
+TotalNitrogen_unfiltered:cyano_count         -0.04      0.03    -0.10     0.03 1.00     8276     6414
+Temperature:species_richness                 -0.03      0.02    -0.07     0.02 1.00    12244     6722
+Salinity:species_richness                    -0.00      0.03    -0.05     0.05 1.00    10086     6388
+TotalNitrogen_unfiltered:species_richness     0.04      0.02    -0.01     0.08 1.00     9723     6571
+Temperature:zoo_FEve                          0.04      0.02     0.00     0.07 1.00     8794     6818
+Salinity:zoo_FEve                             0.02      0.03    -0.02     0.07 1.00     9610     6592
+TotalNitrogen_unfiltered:zoo_FEve            -0.07      0.02    -0.11    -0.03 1.00     9758     6799
+Temperature:zoo_FDis                         -0.03      0.02    -0.07     0.02 1.00    11702     6569
+Salinity:zoo_FDis                             0.00      0.03    -0.05     0.05 1.00    10198     6300
+TotalNitrogen_unfiltered:zoo_FDis            -0.04      0.02    -0.08    -0.01 1.00    11220     6583
+
+Further Distributional Parameters:
+      Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
+sigma     0.42      0.01     0.40     0.44 1.00    10646     6082
+
+Draws were sampled using sampling(NUTS). For each parameter, Bulk_ESS
+and Tail_ESS are effective sample size measures, and Rhat is the potential
+scale reduction factor on split chains (at convergence, Rhat = 1).
+
+
+========================================
+ LOO Cross-Validation Results
+========================================
+
+
+Computed from 8000 by 928 log-likelihood matrix.
+
+         Estimate   SE
+elpd_loo   -573.4 27.6
+p_loo       101.7  7.0
+looic      1146.8 55.1
+------
+MCSE of elpd_loo is 0.2.
+MCSE and ESS estimates assume MCMC draws (r_eff in [0.5, 1.4]).
+
+All Pareto k estimates are good (k < 0.7).
+See help('pareto-k-diagnostic') for details.
+
+Derivative-based Predictor Classification
+Predictor | Pr_positive | Pr_negative | Pr_hump | Pr_Ushape
+-----------------------------------------------------------
+Temperature     |      0.000 |      0.000 |   0.000 |     1.000
+Salinity        |      0.299 |      0.000 |   0.701 |     0.000
+pH              |      0.094 |      0.000 |   0.000 |     0.906
+TotalNitrogen_unfiltered |      0.043 |      0.044 |   0.892 |     0.020
+MaxDepth        |      0.000 |      0.212 |   0.001 |     0.786
+daylight_hours  |      0.040 |      0.000 |   0.960 |     0.000

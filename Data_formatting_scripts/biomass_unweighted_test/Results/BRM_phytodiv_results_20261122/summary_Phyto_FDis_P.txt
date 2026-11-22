@@ -1,0 +1,72 @@
+========================================
+ Model Summary - Phyto_FDis_P 
+========================================
+
+ Family: gaussian 
+  Links: mu = identity; sigma = identity 
+Formula: phyto_FDis_PD ~ poly(Temperature, 2, raw = TRUE) + poly(Salinity, 2, raw = TRUE) + poly(pH, 2, raw = TRUE) + poly(TotalNitrogen_unfiltered, 2, raw = TRUE) + poly(MaxDepth, 2, raw = TRUE) + poly(daylight_hours, 2, raw = TRUE) + (1 | Year) + (1 | Site_Id) 
+   Data: plankton_RUE_data_scaled (Number of observations: 928) 
+  Draws: 4 chains, each with iter = 4000; warmup = 2000; thin = 1;
+         total post-warmup draws = 8000
+
+Multilevel Hyperparameters:
+~Site_Id (Number of levels: 27) 
+              Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
+sd(Intercept)     0.01      0.00     0.01     0.01 1.00     1373     3201
+
+~Year (Number of levels: 22) 
+              Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
+sd(Intercept)     0.01      0.00     0.01     0.01 1.00     1844     3454
+
+Regression Coefficients:
+                                        Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
+Intercept                                   0.22      0.00     0.22     0.23 1.01     1604     2295
+polyTemperature2rawEQTRUE1                  0.01      0.00     0.01     0.01 1.00     7262     6990
+polyTemperature2rawEQTRUE2                 -0.00      0.00    -0.00    -0.00 1.00     7859     7216
+polySalinity2rawEQTRUE1                     0.00      0.00    -0.00     0.00 1.00     2937     4535
+polySalinity2rawEQTRUE2                    -0.00      0.00    -0.00     0.00 1.00     5304     6345
+polypH2rawEQTRUE1                          -0.00      0.00    -0.00    -0.00 1.00     7992     7665
+polypH2rawEQTRUE2                          -0.00      0.00    -0.00    -0.00 1.00     7714     7032
+polyTotalNitrogen_unfiltered2rawEQTRUE1     0.00      0.00    -0.00     0.00 1.00     7765     7178
+polyTotalNitrogen_unfiltered2rawEQTRUE2    -0.00      0.00    -0.00    -0.00 1.00     8338     6938
+polyMaxDepth2rawEQTRUE1                    -0.00      0.00    -0.00    -0.00 1.00     5809     5894
+polyMaxDepth2rawEQTRUE2                     0.00      0.00    -0.00     0.00 1.00     6204     6400
+polydaylight_hours2rawEQTRUE1              -0.00      0.00    -0.00    -0.00 1.00     8761     7033
+polydaylight_hours2rawEQTRUE2              -0.00      0.00    -0.00     0.00 1.00     7420     7327
+
+Further Distributional Parameters:
+      Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
+sigma     0.01      0.00     0.01     0.01 1.00     6879     5734
+
+Draws were sampled using sampling(NUTS). For each parameter, Bulk_ESS
+and Tail_ESS are effective sample size measures, and Rhat is the potential
+scale reduction factor on split chains (at convergence, Rhat = 1).
+
+
+========================================
+ LOO Cross-Validation Results
+========================================
+
+
+Computed from 8000 by 928 log-likelihood matrix.
+
+         Estimate   SE
+elpd_loo   3171.2 25.6
+p_loo        53.5  3.1
+looic     -6342.3 51.3
+------
+MCSE of elpd_loo is 0.1.
+MCSE and ESS estimates assume MCMC draws (r_eff in [0.6, 1.5]).
+
+All Pareto k estimates are good (k < 0.7).
+See help('pareto-k-diagnostic') for details.
+
+Derivative-based Predictor Classification
+Predictor | Pr_positive | Pr_negative | Pr_hump | Pr_Ushape
+-----------------------------------------------------------
+Temperature     |      0.701 |      0.000 |   0.299 |     0.000
+Salinity        |      0.550 |      0.013 |   0.395 |     0.042
+pH              |      0.000 |      0.117 |   0.882 |     0.001
+TotalNitrogen_unfiltered |      0.000 |      0.000 |   1.000 |     0.000
+MaxDepth        |      0.000 |      0.959 |   0.023 |     0.018
+daylight_hours  |      0.002 |      0.242 |   0.745 |     0.011
