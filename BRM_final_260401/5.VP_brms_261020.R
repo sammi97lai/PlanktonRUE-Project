@@ -96,6 +96,9 @@ RUE_plot_labels <- c(
   Year = "Year"
 )
 
+# Store grouped VP summaries from all models
+vp_results <- list()
+
 ##.....................................................................................................
 ##.....................................................................................................
 
@@ -210,6 +213,10 @@ vp_summary_grouped <- data.frame(
 vp_summary_grouped
 
 sum(vp_summary_grouped$Mean[vp_summary_grouped$Variable %in% abiotic_vars]) #get sum of abiotic factors#
+
+vp_results[["Cyanobacteria dominance"]] <-
+  vp_summary_grouped %>%
+  mutate(Model = "Cyanobacteria dominance")
 
 #95%CI
 abiotic_mat <- Pweighted[
@@ -354,6 +361,10 @@ vp_summary_grouped
 
 sum(vp_summary_grouped$Mean[vp_summary_grouped$Variable %in% abiotic_vars]) #get sum of abiotic factors#
 
+vp_results[["Phyto genus richness"]] <-
+  vp_summary_grouped %>%
+  mutate(Model = "Phytoplankton genus richness")
+
 #95%CI
 abiotic_mat <- Pweighted[
   grepl(
@@ -484,6 +495,10 @@ vp_summary_grouped <- data.frame(
 vp_summary_grouped
 
 sum(vp_summary_grouped$Mean[vp_summary_grouped$Variable %in% abiotic_vars]) #get sum of abiotic factors#
+
+vp_results[["Phyto evenness"]] <-
+  vp_summary_grouped %>%
+  mutate(Model = "Phytoplankton evenness")
 
 #95%CI
 abiotic_mat <- Pweighted[
@@ -626,6 +641,10 @@ vp_summary_grouped
 
 sum(vp_summary_grouped$Mean[vp_summary_grouped$Variable %in% abiotic_vars]) #get sum of abiotic factors#
 
+vp_results[["Phyto FEve"]] <-
+  vp_summary_grouped %>%
+  mutate(Model = "Phytoplankton FEve")
+
 #95%CI
 abiotic_mat <- Pweighted[
   grepl(
@@ -766,6 +785,10 @@ vp_summary_grouped <- data.frame(
 vp_summary_grouped
 
 sum(vp_summary_grouped$Mean[vp_summary_grouped$Variable %in% abiotic_vars]) #get sum of abiotic factors#
+
+vp_results[["Phyto FDis"]] <-
+  vp_summary_grouped %>%
+  mutate(Model = "Phytoplankton FDis")
 
 #95%CI
 abiotic_mat <- Pweighted[
@@ -917,6 +940,10 @@ vp_summary_grouped <- data.frame(
 vp_summary_grouped
 
 sum(vp_summary_grouped$Mean[vp_summary_grouped$Variable %in% abiotic_vars]) #get sum of abiotic factors#
+
+vp_results[["Phyto RUE P"]] <-
+  vp_summary_grouped %>%
+  mutate(Model = "Phytoplankton RUE per P")
 
 #95%CI
 abiotic_mat <- Pweighted[
@@ -1070,6 +1097,10 @@ vp_summary_grouped
 
 sum(vp_summary_grouped$Mean[vp_summary_grouped$Variable %in% abiotic_vars]) #get sum of abiotic factors#
 
+vp_results[["Phyto RUE N"]] <-
+  vp_summary_grouped %>%
+  mutate(Model = "Phytoplankton RUE per N")
+
 #95%CI
 abiotic_mat <- Pweighted[
   grepl(
@@ -1218,6 +1249,10 @@ vp_summary_grouped
 
 sum(vp_summary_grouped$Mean[vp_summary_grouped$Variable %in% abiotic_vars]) #get sum of abiotic factors#
 
+vp_results[["Zoo species richness"]] <-
+  vp_summary_grouped %>%
+  mutate(Model = "Zooplankton species richness")
+
 #95%CI
 abiotic_mat <- Pweighted[
   grepl(
@@ -1353,6 +1388,10 @@ vp_summary_grouped <- data.frame(
 vp_summary_grouped
 
 sum(vp_summary_grouped$Mean[vp_summary_grouped$Variable %in% abiotic_vars]) #get sum of abiotic factors#
+
+vp_results[["Zoo evenness"]] <-
+  vp_summary_grouped %>%
+  mutate(Model = "Zooplankton evenness")
 
 #95%CI
 abiotic_mat <- Pweighted[
@@ -1503,6 +1542,10 @@ vp_summary_grouped
 
 sum(vp_summary_grouped$Mean[vp_summary_grouped$Variable %in% abiotic_vars]) #get sum of abiotic factors#
 
+vp_results[["Zoo FEve"]] <-
+  vp_summary_grouped %>%
+  mutate(Model = "Zooplankton FEve")
+
 #95%CI
 abiotic_mat <- Pweighted[
   grepl(
@@ -1651,6 +1694,10 @@ vp_summary_grouped <- data.frame(
 vp_summary_grouped
 
 sum(vp_summary_grouped$Mean[vp_summary_grouped$Variable %in% abiotic_vars]) #get sum of abiotic factors#
+
+vp_results[["Zoo FDis"]] <-
+  vp_summary_grouped %>%
+  mutate(Model = "Zooplankton FDis")
 
 #95%CI
 abiotic_mat <- Pweighted[
@@ -1804,6 +1851,10 @@ vp_summary_grouped
 
 sum(vp_summary_grouped$Mean[vp_summary_grouped$Variable %in% abiotic_vars]) #get sum of abiotic factors#
 
+vp_results[["Zoo RUE"]] <-
+  vp_summary_grouped %>%
+  mutate(Model = "Zooplankton RUE")
+
 #95%CI
 abiotic_mat <- Pweighted[
   grepl(
@@ -1877,3 +1928,13 @@ image_write(
   format = "png"
 )
 
+#------------------------------------------------------------------------------
+# Combine all grouped VP summaries
+vp_all_models <- bind_rows(vp_results) %>%
+  select(Model, Variable, Mean, Lower95, Upper95)
+
+library(writexl)
+write_xlsx(
+  vp_all_models,
+  path = "~/GitHub/PlanktonRUE-Project/Results/VP_summary_all_models.xlsx"
+)
