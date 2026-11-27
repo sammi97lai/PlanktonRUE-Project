@@ -1,0 +1,77 @@
+========================================
+ Model Summary - Zoo_Species_Richness_CD_P 
+========================================
+
+ Family: gaussian 
+  Links: mu = identity; sigma = identity 
+Formula: species_richness ~ poly(Temperature, 2, raw = TRUE) + poly(Salinity, 2, raw = TRUE) + poly(pH, 2, raw = TRUE) + poly(TotalNitrogen_unfiltered, 2, raw = TRUE) + poly(Zooplankton_MaxDepth, 2, raw = TRUE) + genus_richness + phyto_evenness + phyto_FEve_PD + phyto_FDis_PD + cyano_prop + poly(daylight_hours, 2, raw = TRUE) + (1 | Year) + (1 | Site_Id) 
+   Data: plankton_RUE_data_scaled_Zdiv (Number of observations: 928) 
+  Draws: 4 chains, each with iter = 4000; warmup = 2000; thin = 1;
+         total post-warmup draws = 8000
+
+Multilevel Hyperparameters:
+~Site_Id (Number of levels: 27) 
+              Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
+sd(Intercept)     1.50      0.24     1.10     2.02 1.00     2628     4085
+
+~Year (Number of levels: 22) 
+              Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
+sd(Intercept)     0.75      0.15     0.50     1.08 1.00     2944     4528
+
+Regression Coefficients:
+                                        Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
+Intercept                                   8.37      0.38     7.61     9.11 1.00     2168     3397
+polyTemperature2rawEQTRUE1                  0.31      0.11     0.10     0.53 1.00     6641     5659
+polyTemperature2rawEQTRUE2                 -0.01      0.06    -0.13     0.12 1.00     7835     6360
+polySalinity2rawEQTRUE1                     0.59      0.25     0.08     1.06 1.00     3300     4366
+polySalinity2rawEQTRUE2                     0.07      0.10    -0.12     0.27 1.00     5260     5811
+polypH2rawEQTRUE1                          -0.14      0.09    -0.30     0.03 1.00     9161     6708
+polypH2rawEQTRUE2                           0.09      0.04     0.01     0.16 1.00     9697     6327
+polyTotalNitrogen_unfiltered2rawEQTRUE1    -0.44      0.12    -0.67    -0.20 1.00     7349     6400
+polyTotalNitrogen_unfiltered2rawEQTRUE2    -0.07      0.05    -0.18     0.04 1.00     8411     6512
+polyZooplankton_MaxDepth2rawEQTRUE1         0.09      0.10    -0.10     0.28 1.00     8096     6096
+polyZooplankton_MaxDepth2rawEQTRUE2         0.01      0.04    -0.06     0.09 1.00     8777     6192
+genus_richness                              0.03      0.08    -0.12     0.18 1.00     9289     6172
+phyto_evenness                             -0.03      0.09    -0.22     0.15 1.00     7303     5582
+phyto_FEve_PD                               0.06      0.06    -0.06     0.19 1.00    10289     6470
+phyto_FDis_PD                               0.12      0.11    -0.11     0.34 1.00     6520     5724
+cyano_prop                                 -0.10      0.09    -0.29     0.08 1.00     7246     6713
+polydaylight_hours2rawEQTRUE1              -0.08      0.07    -0.22     0.07 1.00     9674     6614
+polydaylight_hours2rawEQTRUE2               0.02      0.02    -0.03     0.06 1.00    10414     6669
+
+Further Distributional Parameters:
+      Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
+sigma     1.59      0.04     1.52     1.67 1.00    11270     5956
+
+Draws were sampled using sampling(NUTS). For each parameter, Bulk_ESS
+and Tail_ESS are effective sample size measures, and Rhat is the potential
+scale reduction factor on split chains (at convergence, Rhat = 1).
+
+
+========================================
+ LOO Cross-Validation Results
+========================================
+
+
+Computed from 8000 by 928 log-likelihood matrix.
+
+         Estimate   SE
+elpd_loo  -1777.8 27.9
+p_loo        56.8  3.7
+looic      3555.6 55.9
+------
+MCSE of elpd_loo is 0.1.
+MCSE and ESS estimates assume MCMC draws (r_eff in [0.6, 1.5]).
+
+All Pareto k estimates are good (k < 0.7).
+See help('pareto-k-diagnostic') for details.
+
+Derivative-based Predictor Classification
+Predictor | Pr_positive | Pr_negative | Pr_hump | Pr_Ushape
+-----------------------------------------------------------
+Temperature     |      0.784 |      0.000 |   0.165 |     0.051
+Salinity        |      0.823 |      0.000 |   0.015 |     0.162
+pH              |      0.001 |      0.176 |   0.002 |     0.820
+TotalNitrogen_unfiltered |      0.000 |      0.930 |   0.070 |     0.000
+Zooplankton_MaxDepth |      0.688 |      0.005 |   0.154 |     0.154
+daylight_hours  |      0.015 |      0.382 |   0.117 |     0.487

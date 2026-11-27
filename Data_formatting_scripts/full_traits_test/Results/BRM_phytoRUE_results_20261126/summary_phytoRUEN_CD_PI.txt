@@ -1,0 +1,108 @@
+========================================
+ Model Summary - phytoRUEN_CD_PI 
+========================================
+
+ Family: gaussian 
+  Links: mu = identity; sigma = identity 
+Formula: log_RUE_B_N ~ Temperature + I(Temperature^2) + Salinity + I(Salinity^2) + pH + I(pH^2) + MaxDepth + I(MaxDepth^2) + TotalNitrogen_unfiltered + I(TotalNitrogen_unfiltered^2) + daylight_hours + I(daylight_hours^2) + genus_richness * (Temperature + Salinity + TotalNitrogen_unfiltered) + phyto_evenness * (Temperature + Salinity + TotalNitrogen_unfiltered) + phyto_FEve_PD * (Temperature + Salinity + TotalNitrogen_unfiltered) + phyto_FDis_PD * (Temperature + Salinity + TotalNitrogen_unfiltered) + cyano_prop * (Temperature + Salinity + TotalNitrogen_unfiltered) + species_richness * (Temperature + Salinity + TotalNitrogen_unfiltered) + zoo_evenness * (Temperature + Salinity + TotalNitrogen_unfiltered) + zoo_FEve * (Temperature + Salinity + TotalNitrogen_unfiltered) + zoo_FDis * (Temperature + Salinity + TotalNitrogen_unfiltered) + (1 | Year) + (1 | Site_Id) 
+   Data: plankton_RUE_data_scaled_RUE (Number of observations: 928) 
+  Draws: 4 chains, each with iter = 4000; warmup = 2000; thin = 1;
+         total post-warmup draws = 8000
+
+Multilevel Hyperparameters:
+~Site_Id (Number of levels: 27) 
+              Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
+sd(Intercept)     1.38      0.20     1.05     1.83 1.00     1958     4034
+
+~Year (Number of levels: 22) 
+              Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
+sd(Intercept)     0.49      0.09     0.35     0.69 1.00     2645     3980
+
+Regression Coefficients:
+                                          Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
+Intercept                                     1.72      0.30     1.13     2.32 1.00     1546     2227
+Temperature                                  -0.35      0.04    -0.43    -0.28 1.00     7654     6249
+ITemperatureE2                                0.12      0.02     0.09     0.15 1.00     7839     6035
+Salinity                                      0.13      0.10    -0.07     0.32 1.00     4723     5208
+ISalinityE2                                  -0.04      0.03    -0.10     0.03 1.00     5785     5356
+pH                                            0.09      0.02     0.05     0.13 1.00     8957     6353
+IpHE2                                         0.01      0.01    -0.01     0.03 1.00     8585     6294
+MaxDepth                                     -0.07      0.03    -0.14    -0.01 1.00     8279     6353
+IMaxDepthE2                                   0.01      0.01    -0.00     0.03 1.00     8852     6177
+TotalNitrogen_unfiltered                     -0.05      0.03    -0.11     0.01 1.00     8606     6554
+ITotalNitrogen_unfilteredE2                   0.00      0.02    -0.03     0.03 1.00     8867     6940
+daylight_hours                               -0.02      0.02    -0.06     0.01 1.00     8092     6643
+Idaylight_hoursE2                            -0.07      0.01    -0.08    -0.05 1.00     8654     7422
+genus_richness                                0.10      0.02     0.07     0.14 1.00     8332     6432
+phyto_evenness                               -0.24      0.02    -0.28    -0.19 1.00     7464     6496
+phyto_FEve_PD                                -0.12      0.01    -0.15    -0.10 1.00    10568     6140
+phyto_FDis_PD                                -0.01      0.03    -0.07     0.04 1.00     7833     6175
+cyano_prop                                    0.12      0.03     0.07     0.17 1.00     7259     6437
+species_richness                              0.01      0.02    -0.02     0.05 1.00    10305     6308
+zoo_evenness                                  0.01      0.03    -0.05     0.06 1.00     7791     5891
+zoo_FEve                                     -0.02      0.01    -0.05     0.00 1.00    12133     6537
+zoo_FDis                                      0.00      0.03    -0.05     0.05 1.00     7913     6782
+Temperature:genus_richness                    0.03      0.01     0.00     0.06 1.00     9090     6549
+Salinity:genus_richness                       0.09      0.02     0.06     0.13 1.00     9217     6424
+TotalNitrogen_unfiltered:genus_richness      -0.02      0.02    -0.06     0.01 1.00     8751     6370
+Temperature:phyto_evenness                   -0.00      0.02    -0.04     0.03 1.00     6694     6358
+Salinity:phyto_evenness                       0.12      0.02     0.08     0.17 1.00     7933     6493
+TotalNitrogen_unfiltered:phyto_evenness      -0.02      0.02    -0.05     0.02 1.00     6898     6663
+Temperature:phyto_FEve_PD                    -0.00      0.02    -0.03     0.03 1.00    10079     6802
+Salinity:phyto_FEve_PD                        0.02      0.01    -0.01     0.05 1.00    10692     6552
+TotalNitrogen_unfiltered:phyto_FEve_PD        0.06      0.02     0.03     0.09 1.00     9882     7019
+Temperature:phyto_FDis_PD                    -0.00      0.03    -0.05     0.05 1.00     6209     5890
+Salinity:phyto_FDis_PD                        0.16      0.03     0.09     0.22 1.00     7300     5924
+TotalNitrogen_unfiltered:phyto_FDis_PD       -0.03      0.03    -0.08     0.02 1.00     6733     5948
+Temperature:cyano_prop                        0.11      0.03     0.06     0.16 1.00     6253     5672
+Salinity:cyano_prop                          -0.07      0.03    -0.13    -0.01 1.00     7352     6327
+TotalNitrogen_unfiltered:cyano_prop           0.03      0.02    -0.02     0.07 1.00     7319     6750
+Temperature:species_richness                  0.02      0.02    -0.01     0.05 1.00     9319     6436
+Salinity:species_richness                    -0.03      0.02    -0.07     0.01 1.00     8425     6657
+TotalNitrogen_unfiltered:species_richness     0.01      0.02    -0.03     0.04 1.00     9451     6523
+Temperature:zoo_evenness                     -0.11      0.03    -0.17    -0.05 1.00     6598     6134
+Salinity:zoo_evenness                         0.02      0.03    -0.03     0.08 1.00     7830     6269
+TotalNitrogen_unfiltered:zoo_evenness         0.13      0.03     0.08     0.18 1.00     7063     5999
+Temperature:zoo_FEve                         -0.02      0.01    -0.05     0.01 1.00     9267     5926
+Salinity:zoo_FEve                            -0.03      0.01    -0.06    -0.01 1.00    10032     6375
+TotalNitrogen_unfiltered:zoo_FEve            -0.01      0.01    -0.04     0.02 1.00     9053     6313
+Temperature:zoo_FDis                          0.10      0.03     0.04     0.16 1.00     6427     6295
+Salinity:zoo_FDis                             0.00      0.03    -0.05     0.05 1.00     7767     6261
+TotalNitrogen_unfiltered:zoo_FDis            -0.12      0.03    -0.17    -0.07 1.00     7132     6131
+
+Further Distributional Parameters:
+      Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
+sigma     0.32      0.01     0.31     0.34 1.00     8632     5318
+
+Draws were sampled using sampling(NUTS). For each parameter, Bulk_ESS
+and Tail_ESS are effective sample size measures, and Rhat is the potential
+scale reduction factor on split chains (at convergence, Rhat = 1).
+
+
+========================================
+ LOO Cross-Validation Results
+========================================
+
+
+Computed from 8000 by 928 log-likelihood matrix.
+
+         Estimate   SE
+elpd_loo   -327.5 26.6
+p_loo       107.3  7.1
+looic       655.0 53.3
+------
+MCSE of elpd_loo is 0.2.
+MCSE and ESS estimates assume MCMC draws (r_eff in [0.6, 1.3]).
+
+All Pareto k estimates are good (k < 0.7).
+See help('pareto-k-diagnostic') for details.
+
+Derivative-based Predictor Classification
+Predictor | Pr_positive | Pr_negative | Pr_hump | Pr_Ushape
+-----------------------------------------------------------
+Temperature     |      0.000 |      0.000 |   0.000 |     1.000
+Salinity        |      0.404 |      0.034 |   0.525 |     0.038
+pH              |      0.709 |      0.000 |   0.000 |     0.290
+TotalNitrogen_unfiltered |      0.005 |      0.612 |   0.131 |     0.252
+MaxDepth        |      0.003 |      0.541 |   0.013 |     0.443
+daylight_hours  |      0.000 |      0.000 |   1.000 |     0.000
