@@ -305,7 +305,7 @@ setwd("~/GitHub/PlanktonRUE-Project/Figures/VP_plots")
 
 vp_RUEP_DOYW <- ggplot(dataW_long, aes(x = rows, y = value, fill = rows)) +
   geom_violin(position="dodge", trim=F, scale="width", draw_quantiles=c(0.25,0.5,0.75), linewidth = 0.25) +
-  scale_x_discrete(labels = label_names, guide = guide_axis(n.dodge = 2)) +
+  scale_x_discrete(labels = label_names) +
   scale_fill_manual(values=c("royalblue3",
                              "#278B9AFF", "#274637FF", "#44A57CFF",
                              "#819A7AFF", "#58A449FF", "#403369FF",
@@ -315,7 +315,9 @@ vp_RUEP_DOYW <- ggplot(dataW_long, aes(x = rows, y = value, fill = rows)) +
   coord_cartesian(ylim = c(0, 0.8)) +
   theme_minimal() +
   theme(
-    axis.text.x = element_text(angle = 0, hjust = 0.5, vjust = 1, size = 8, lineheight = 0.85),
+    axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5, size = 12),
+    axis.text.y = element_text(size = 12),
+    strip.text.y = element_text(size = 14, face = "bold"),
     axis.title.x = element_blank(),   # remove x-axis title
     axis.title.y = element_blank(),   # remove y-axis title
     legend.position = "none",          # remove colour legend
@@ -588,13 +590,15 @@ setwd("~/GitHub/PlanktonRUE-Project/Figures/VP_plots")
 
 vp_RUEN_DOYW <- ggplot(dataW_long, aes(x = rows, y = value, fill = rows)) +
   geom_violin(position="dodge", trim=F, scale="width", draw_quantiles=c(0.25,0.5,0.75), linewidth = 0.25) +
-  scale_x_discrete(labels = label_names, guide = guide_axis(n.dodge = 2)) +
+  scale_x_discrete(labels = label_names) +
   scale_fill_manual(values=c("royalblue3", "#278B9AFF", "#274637FF", "#44A57CFF", "#819A7AFF", "#58A449FF", "#403369FF", "#9F99B5FF", "#5C5992FF", "#AE93BEFF", "gold3")) +
   facet_grid(condition ~ .) +
   coord_cartesian(ylim = c(0, 0.8)) +
   theme_minimal() +
   theme(
-    axis.text.x = element_text(angle = 0, hjust = 0.5, vjust = 1, size = 8, lineheight = 0.85),
+    axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5, size = 12),
+    axis.text.y = element_text(size = 12),
+    strip.text.y = element_text(size = 14, face = "bold"),
     axis.title.x = element_blank(),   # remove x-axis title
     axis.title.y = element_blank(),   # remove y-axis title
     legend.position = "none",          # remove colour legend
@@ -867,13 +871,15 @@ setwd("~/GitHub/PlanktonRUE-Project/Figures/VP_plots")
 
 vp_zooRUE_DOYW <- ggplot(dataW_long, aes(x = rows, y = value, fill = rows)) +
   geom_violin(position="dodge", trim=F, scale="width", draw_quantiles=c(0.25,0.5,0.75), linewidth = 0.25) +
-  scale_x_discrete(labels = label_names, guide = guide_axis(n.dodge = 2)) +
+  scale_x_discrete(labels = label_names) +
   scale_fill_manual(values=c("royalblue3", "#278B9AFF", "#274637FF", "#44A57CFF", "#819A7AFF", "#58A449FF", "#403369FF", "#9F99B5FF", "#5C5992FF", "#AE93BEFF", "gold3")) +
   facet_grid(condition ~ .) +
   coord_cartesian(ylim = c(0, 0.8)) +
   theme_minimal() +
   theme(
-    axis.text.x = element_text(angle = 0, hjust = 0.5, vjust = 1, size = 8, lineheight = 0.85),
+    axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5, size = 12),
+    axis.text.y = element_text(size = 12),
+    strip.text.y = element_text(size = 14, face = "bold"),
     axis.title.x = element_blank(),   # remove x-axis title
     axis.title.y = element_blank(),   # remove y-axis title
     legend.position = "none",          # remove colour legend
@@ -889,11 +895,14 @@ ggsave(filename = "zooRUE_vpcond_season_r2.png",
 
 #one big figure.............................................................
 combined_plot <- (vp_RUEP_DOYW | vp_RUEN_DOYW | vp_zooRUE_DOYW) +
-  plot_annotation(tag_levels = "a")
+  plot_annotation(tag_levels = "a")&
+  theme(
+    plot.tag = element_text(size = 20)
+  )
 
 combined_plot
 
 ggsave("VP_DOY_combined_r2.png",
        plot = combined_plot,
-       width = 16, height = 6, dpi = 300)
+       width = 17, height = 12, dpi = 300)
 

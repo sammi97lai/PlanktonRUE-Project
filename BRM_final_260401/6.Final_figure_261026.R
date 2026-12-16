@@ -137,38 +137,38 @@ dim(varr)  # [1]    11 8000
 
 Pweighted = P*varr
 
-RUE_p_vp <- as.ggplot(~{
-  par(
-    mai = c(2.0, 0.8, 0.5, 0.4),
-    las = 1,
-    cex.axis = 1.1,
-    xpd = NA
-  )
-  
-  vp_plot(
-    Pweighted,
-    col = c(
-      "royalblue3",
-      "#278B9AFF", "#274637FF", "#44A57CFF",
-      "#819A7AFF", "#58A449FF", "#403369FF",
-      "#9F99B5FF", "#5C5992FF", "#AE93BEFF",
-      "gold3"
-    ),
-    nm = RUE_plot_labels,
-    ylim = c(0, 0.8),
-    main = "Phytoplankton RUE per P",
-    ylab = "Proportion of explained variance",
-    las = 1
-  )
-})
+# RUE_p_vp <- as.ggplot(~{
+#   par(
+#     mai = c(2.0, 0.8, 0.5, 0.4),
+#     las = 1,
+#     cex.axis = 1.1,
+#     xpd = NA
+#   )
+#   
+#   vp_plot(
+#     Pweighted,
+#     col = c(
+#       "royalblue3",
+#       "#278B9AFF", "#274637FF", "#44A57CFF",
+#       "#819A7AFF", "#58A449FF", "#403369FF",
+#       "#9F99B5FF", "#5C5992FF", "#AE93BEFF",
+#       "gold3"
+#     ),
+#     nm = RUE_plot_labels,
+#     ylim = c(0, 0.8),
+#     main = "Phytoplankton RUE per P",
+#     ylab = "Proportion of explained variance",
+#     las = 1
+#   )
+# })
 
 setwd("~/GitHub/PlanktonRUE-Project/Figures/Final_Figure")
-png("Phyto_RUE_P.png", width = 5300, height = 3000, res = 600)
+png("Phyto_RUE_P.png", width = 7000, height = 4000, res = 600)
 
 par(mai = c(0.5, 0.7, 0.7, 0.5), # bottom, left, top, right inches
     las = 1,
-    cex.axis = 1.0,
-    cex.main = 1.5,
+    cex.axis = 2.0,
+    cex.main = 2.0,
     mgp = c(4.5, 1.2, 0),
     xpd = NA,
     xaxt = "n")
@@ -181,7 +181,18 @@ vp_plot(Pweighted,
           "#9F99B5FF", "#5C5992FF", "#AE93BEFF",
           "gold3"
         ),
-        nm = "", main = 'Phytoplankton RUE per P')
+        nm = "", main = 'Phytoplankton RUE per P',
+        ylim = c(0, 0.8))
+segments(
+  x0 = par("usr")[1],
+  x1 = par("usr")[2],
+  y0 = c(0.2, 0.4),
+  y1 = c(0.2, 0.4),
+  lty = 3,
+  col = "grey40",
+  lwd = 1,
+  xpd = FALSE
+)
 
 dev.off()
 
@@ -267,38 +278,38 @@ dim(varr)  # [1]    11 8000
 
 Pweighted = P*varr
 
-RUE_n_vp <- as.ggplot(~{
-  par(
-    mai = c(2.0, 0.8, 0.5, 0.4),
-    las = 2,
-    cex.axis = 1.1,
-    xpd = NA
-  )
-  
-  vp_plot(
-    Pweighted,
-    col = c(
-      "royalblue3",
-      "#278B9AFF", "#274637FF", "#44A57CFF",
-      "#819A7AFF", "#58A449FF", "#403369FF",
-      "#9F99B5FF", "#5C5992FF", "#AE93BEFF",
-      "gold3"
-    ),
-    nm = RUE_plot_labels,
-    ylim = c(0, 0.8),
-    main = "Phytoplankton RUE per N",
-    ylab = "",
-    las = 2
-  )
-})
+# RUE_n_vp <- as.ggplot(~{
+#   par(
+#     mai = c(2.0, 0.8, 0.5, 0.4),
+#     las = 2,
+#     cex.axis = 1.1,
+#     xpd = NA
+#   )
+#   
+#   vp_plot(
+#     Pweighted,
+#     col = c(
+#       "royalblue3",
+#       "#278B9AFF", "#274637FF", "#44A57CFF",
+#       "#819A7AFF", "#58A449FF", "#403369FF",
+#       "#9F99B5FF", "#5C5992FF", "#AE93BEFF",
+#       "gold3"
+#     ),
+#     nm = RUE_plot_labels,
+#     ylim = c(0, 0.8),
+#     main = "Phytoplankton RUE per N",
+#     ylab = "",
+#     las = 2
+#   )
+# })
 
 setwd("~/GitHub/PlanktonRUE-Project/Figures/Final_Figure")
-png("Phyto_RUE_N.png", width = 5300, height = 3000, res = 600)
+png("Phyto_RUE_N.png", width = 7000, height = 4000, res = 600)
 
 par(mai = c(0.5, 0.7, 0.7, 0.5), # bottom, left, top, right inches
     las = 1,
-    cex.axis = 1.0,
-    cex.main = 1.5,
+    cex.axis = 2.0,
+    cex.main = 2.0,
     mgp = c(4.5, 1.2, 0),
     xpd = NA,
     xaxt = "n")
@@ -311,7 +322,18 @@ vp_plot(Pweighted,
           "#9F99B5FF", "#5C5992FF", "#AE93BEFF",
           "gold3"
         ),
-        nm = "", main = 'Phytoplankton RUE per N')
+        nm = "", main = 'Phytoplankton RUE per N',
+        ylim = c(0, 0.8))
+segments(
+  x0 = par("usr")[1],
+  x1 = par("usr")[2],
+  y0 = c(0.2, 0.4),
+  y1 = c(0.2, 0.4),
+  lty = 3,
+  col = "grey40",
+  lwd = 1,
+  xpd = FALSE
+)
 
 dev.off()
 
@@ -397,38 +419,38 @@ dim(varr)  # [1]    11 8000
 
 Pweighted = P*varr
 
-RUE_zoo_vp <- as.ggplot(~{
-  par(
-    mai = c(2.0, 0.8, 0.5, 0.4),
-    las = 2,
-    cex.axis = 1.1,
-    xpd = NA
-  )
-  
-  vp_plot(
-    Pweighted,
-    col = c(
-      "royalblue3",
-      "#278B9AFF", "#274637FF", "#44A57CFF",
-      "#819A7AFF", "#58A449FF", "#403369FF",
-      "#9F99B5FF", "#5C5992FF", "#AE93BEFF",
-      "gold3"
-    ),
-    nm = RUE_plot_labels,
-    ylim = c(0, 0.8),
-    main = "Zooplankton RUE",
-    ylab = "",
-    las = 2
-  )
-})
+# RUE_zoo_vp <- as.ggplot(~{
+#   par(
+#     mai = c(2.0, 0.8, 0.5, 0.4),
+#     las = 2,
+#     cex.axis = 1.1,
+#     xpd = NA
+#   )
+#   
+#   vp_plot(
+#     Pweighted,
+#     col = c(
+#       "royalblue3",
+#       "#278B9AFF", "#274637FF", "#44A57CFF",
+#       "#819A7AFF", "#58A449FF", "#403369FF",
+#       "#9F99B5FF", "#5C5992FF", "#AE93BEFF",
+#       "gold3"
+#     ),
+#     nm = RUE_plot_labels,
+#     ylim = c(0, 0.8),
+#     main = "Zooplankton RUE",
+#     ylab = "",
+#     las = 2
+#   )
+# })
 
 setwd("~/GitHub/PlanktonRUE-Project/Figures/Final_Figure")
-png("Zoo_RUE.png", width = 5300, height = 3000, res = 600)
+png("Zoo_RUE.png", width = 7000, height = 4000, res = 600)
 
 par(mai = c(0.5, 0.7, 0.7, 0.5), # bottom, left, top, right inches
     las = 1,
-    cex.axis = 1.0,
-    cex.main = 1.5,
+    cex.axis = 2.0,
+    cex.main = 2.0,
     mgp = c(4.5, 1.2, 0),
     xpd = NA,
     xaxt = "n")
@@ -441,7 +463,18 @@ vp_plot(Pweighted,
           "#9F99B5FF", "#5C5992FF", "#AE93BEFF",
           "gold3"
         ),
-        nm = "", main = 'Zooplankton RUE')
+        nm = "", main = 'Zooplankton RUE',
+        ylim = c(0, 0.8))
+segments(
+  x0 = par("usr")[1],
+  x1 = par("usr")[2],
+  y0 = c(0.2, 0.4),
+  y1 = c(0.2, 0.4),
+  lty = 3,
+  col = "grey40",
+  lwd = 1,
+  xpd = FALSE
+)
 
 dev.off()
 
@@ -508,7 +541,7 @@ load('BRM_phytoRUEP_CD_PI_261013_All.RDATA')
 RUEp_star_labels <- data.frame(
   biotic = biotic_effects,
   stars = c("***", "***", "***", "", "***", "*", "", "", "*"),
-  y_pos = rep(0.5, length(biotic_effects))
+  y_pos = rep(0.4, length(biotic_effects))
 )
 
 RUEp_star_labels$x <- match(
@@ -810,7 +843,7 @@ RUE_p_biotic <- ggplot(
   ) +
   # Y-axis
   scale_y_continuous(
-    limits = c(-0.7, 0.6)
+    limits = c(-0.6, 0.4)
   ) +
   # Environmental condition line types
   scale_linetype_manual(
@@ -833,12 +866,12 @@ RUE_p_biotic <- ggplot(
     y = NULL
   ) +
   # Theme
-  theme_classic(base_size = 10) +
+  theme_classic(base_size = 12) +
   theme(
     axis.text.x = element_blank(),
-    axis.text.y = element_text(size = 12),
-    axis.title.y = element_text(size = 12),
-    plot.title = element_text(size = 12, hjust = 0.5),
+    axis.text.y = element_text(size = 16),
+    # axis.title.y = element_text(size = 12),
+    # plot.title = element_text(size = 12, hjust = 0.5),
     legend.position = "none",
     plot.margin = margin(3, 5, 3, 5)
   )
@@ -848,7 +881,7 @@ RUE_p_biotic <- ggplot(
 RUE_p_biotic
 
 setwd("~/GitHub/PlanktonRUE-Project/Figures/Final_Figure")
-svg("PD_Phyto_RUE_P.svg", width = 8.83, height = 5, pointsize = 10)
+svg("PD_Phyto_RUE_P.svg", width = 7, height = 4, pointsize = 15)
 
 RUE_p_biotic
 
@@ -858,9 +891,10 @@ dev.off()
 RUE_legend <- get_legend(
   RUE_p_biotic +
     theme(
-      legend.position = "top",
-      legend.title = element_text(size = 10),
-      legend.text = element_text(size = 10)
+      legend.position = "right",
+      legend.direction = "vertical",
+      legend.title = element_text(size = 15),
+      legend.text = element_text(size = 15)
     )
 )
 
@@ -869,7 +903,7 @@ grid::grid.newpage()
 grid::grid.draw(RUE_legend)
 
 setwd("~/GitHub/PlanktonRUE-Project/Figures/Final_Figure")
-svg("PD_legend.svg", width = 10, height = 1.5, pointsize = 10)
+svg("PD_legend.svg", width = 3, height = 3, pointsize = 10)
 
 grid::grid.newpage()
 grid::grid.draw(RUE_legend)
@@ -884,7 +918,7 @@ load('BRM_phytoRUEN_CD_PI_261013_All.RDATA')
 RUEn_star_labels <- data.frame(
   biotic = biotic_effects,
   stars = c("***", "***", "***", "", "***", "", "", "***", ""),
-  y_pos = rep(0.5, length(biotic_effects))
+  y_pos = rep(0.4, length(biotic_effects))
 )
 
 RUEn_star_labels$x <- match(
@@ -1186,7 +1220,7 @@ RUE_n_biotic <- ggplot(
   ) +
   # Y-axis
   scale_y_continuous(
-    limits = c(-0.7, 0.6)
+    limits = c(-0.6, 0.4)
   ) +
   # Environmental condition line types
   scale_linetype_manual(
@@ -1209,12 +1243,12 @@ RUE_n_biotic <- ggplot(
     y = NULL
   ) +
   # Theme
-  theme_classic(base_size = 10) +
+  theme_classic(base_size = 12) +
   theme(
     axis.text.x = element_blank(),
-    axis.text.y = element_text(size = 12),
-    axis.title.y = element_text(size = 12),
-    plot.title = element_text(size = 12, hjust = 0.5),
+    axis.text.y = element_text(size = 16),
+    # axis.title.y = element_text(size = 12),
+    # plot.title = element_text(size = 12, hjust = 0.5),
     legend.position = "none",
     plot.margin = margin(3, 5, 3, 5)
   )
@@ -1223,7 +1257,7 @@ RUE_n_biotic <- ggplot(
 RUE_n_biotic
 
 setwd("~/GitHub/PlanktonRUE-Project/Figures/Final_Figure")
-svg("PD_Phyto_RUE_N.svg", width = 8.83, height = 5, pointsize = 10)
+svg("PD_Phyto_RUE_N.svg", width = 7, height = 4, pointsize = 10)
 
 RUE_n_biotic
 
@@ -1275,7 +1309,7 @@ biotic_colours <- c(
 zRUE_star_labels <- data.frame(
   biotic = biotic_effects,
   stars = c("**", "***", "", "", "", "", "***", "", "***"),
-  y_pos = rep(1.2, length(biotic_effects))
+  y_pos = rep(0.7, length(biotic_effects))
 )
 
 zRUE_star_labels$x <- match(
@@ -1558,7 +1592,7 @@ ZRUE_biotic <- ggplot(
     name = "Environmental interactions"
   ) +
   scale_y_continuous(
-    limits = c(-1.3, 1.3)
+    limits = c(-1.0, 0.7)
   ) +
   scale_linetype_manual(
     values = c(
@@ -1575,12 +1609,12 @@ ZRUE_biotic <- ggplot(
     x = NULL,
     y = NULL
   ) +
-  theme_classic(base_size = 10) +
+  theme_classic(base_size = 12) +
   theme(
     axis.text.x = element_blank(),
-    axis.text.y = element_text(size = 12),
-    axis.title.y = element_text(size = 12),
-    plot.title = element_text(size = 12, hjust = 0.5),
+    axis.text.y = element_text(size = 16),
+    # axis.title.y = element_text(size = 12),
+    # plot.title = element_text(size = 12, hjust = 0.5),
     legend.position = "none",
     plot.margin = margin(3, 5, 3, 5)
   )
@@ -1589,7 +1623,7 @@ ZRUE_biotic <- ggplot(
 ZRUE_biotic
 
 setwd("~/GitHub/PlanktonRUE-Project/Figures/Final_Figure")
-svg("PD_Zoo_RUE.svg", width = 8.83, height = 5, pointsize = 10)
+svg("PD_Zoo_RUE.svg", width = 7, height = 4, pointsize = 10)
 
 ZRUE_biotic
 
@@ -1598,39 +1632,39 @@ dev.off()
 ################################################################################
 ### Plotting final figure ##################################################
 
-# First row: three variance-partitioning plots
-vp_row <- wrap_plots(
-  RUE_p_vp, RUE_n_vp, RUE_zoo_vp,
-  nrow = 1,
-  ncol = 3
-)
-
-# Second row: three posterior plots
-posterior_row <- wrap_plots(
-  RUE_p_biotic + theme(legend.position = "bottom"),
-  RUE_n_biotic + theme(legend.position = "bottom"),
-  ZRUE_biotic + theme(legend.position = "bottom"),
-  nrow = 1,
-  ncol = 3,
-  guides = "collect"
-) +
-  plot_layout(guides = "collect") +
-  plot_annotation(
-    theme = theme(legend.position = "bottom")
-  )
-
-# Combine the two rows
-combined_plot <- vp_row / posterior_row +
-  plot_layout(heights = c(1, 0.8))
-
-setwd("~/GitHub/PlanktonRUE-Project/Figures")
-ggsave(
-  filename = "Final_Fig2.png",
-  plot = combined_plot,
-  width = 34,
-  height = 15,
-  units = "in",
-  dpi = 300,
-  bg = "white"
-)
+# # First row: three variance-partitioning plots
+# vp_row <- wrap_plots(
+#   RUE_p_vp, RUE_n_vp, RUE_zoo_vp,
+#   nrow = 1,
+#   ncol = 3
+# )
+# 
+# # Second row: three posterior plots
+# posterior_row <- wrap_plots(
+#   RUE_p_biotic + theme(legend.position = "bottom"),
+#   RUE_n_biotic + theme(legend.position = "bottom"),
+#   ZRUE_biotic + theme(legend.position = "bottom"),
+#   nrow = 1,
+#   ncol = 3,
+#   guides = "collect"
+# ) +
+#   plot_layout(guides = "collect") +
+#   plot_annotation(
+#     theme = theme(legend.position = "bottom")
+#   )
+# 
+# # Combine the two rows
+# combined_plot <- vp_row / posterior_row +
+#   plot_layout(heights = c(1, 0.8))
+# 
+# setwd("~/GitHub/PlanktonRUE-Project/Figures")
+# ggsave(
+#   filename = "Final_Fig2.png",
+#   plot = combined_plot,
+#   width = 34,
+#   height = 15,
+#   units = "in",
+#   dpi = 300,
+#   bg = "white"
+# )
 

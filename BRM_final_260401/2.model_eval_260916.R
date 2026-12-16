@@ -30,9 +30,16 @@ names(brms::rhat(m))
 
 #finding R2 value
 setwd("~/GitHub/PlanktonRUE-Project/BRM_final_260401/RDATA")
-load("BRM_zoo_RUE_CD_PI_261013_All.RDATA")
+load("BRM_phytoRUEN_CD_PI_261013_All.RDATA")
 R2_model = bayes_R2(model)
 R2_model[,1] 
+R2_model <- bayes_R2(model, summary = FALSE)
+quantile(R2_model, probs = c(0.025, 0.975))
+
+setwd("~/GitHub/PlanktonRUE-Project/BRM_final_260401/RDATA")
+load("BRM_phytoRUEN_CD_PI_261013_All.RDATA")
+model_data <- model$data
+summary(model_data)
 
 ################# Getting results for all models ################################
 setwd("~/GitHub/PlanktonRUE-Project/BRM_final_260401/RDATA")

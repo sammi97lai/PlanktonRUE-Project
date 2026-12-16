@@ -670,46 +670,45 @@ Data_prep$region[lat < 61.5 & lon < 24] <- "Baltic Proper"
 
 # Temperature
 p_temp <- ggplot(Data_prep, aes(x = DOY, y = Temperature)) +
-  geom_point(alpha = 0.3) +
+  geom_point() +
   geom_smooth(method = "lm",
               formula = y ~ poly(x, 2),
               se = TRUE) +
-  facet_wrap(~region) +
   theme_bw() +
   labs(x = "Day of Year (DOY)",
        y = "Temperature (°C)")
 p_temp
-p_temp <- ggplot(Data_prep,
-                 aes(x = DOY,
-                     y = Temperature,
-                     colour = region)) +
-  geom_point(alpha = 0.3) +
-  geom_smooth(method = "lm",
-              formula = y ~ poly(x, 2),
-              se = FALSE) +
-  theme_bw() +
-  labs(x = "Day of Year (DOY)",
-       y = "Temperature (°C)",
-       colour = "Region")
-p_temp
+# p_temp <- ggplot(Data_prep,
+#                  aes(x = DOY,
+#                      y = Temperature,
+#                      colour = region)) +
+#   geom_point() +
+#   geom_smooth(method = "lm",
+#               formula = y ~ poly(x, 2),
+#               se = FALSE) +
+#   theme_bw() +
+#   labs(x = "Day of Year (DOY)",
+#        y = "Temperature (°C)",
+#        colour = "Region")
+# p_temp
 
 # Salinity
 p_sal <- ggplot(plankton_RUE_data8, aes(x = DOY, y = Salinity)) +
-  geom_point(alpha = 0.3) +
+  geom_point() +
   geom_smooth(method = "lm", formula = y ~ poly(x, 2), se = TRUE) +
   theme_bw() +
   labs(x = "Day of Year (DOY)", y = "Salinity")
 
 # pH
 p_ph <- ggplot(plankton_RUE_data8, aes(x = DOY, y = pH)) +
-  geom_point(alpha = 0.3) +
+  geom_point() +
   geom_smooth(method = "lm", se = TRUE) +
   theme_bw() +
   labs(x = "Day of Year (DOY)", y = "pH")
 
 # Total Nitrogen
 p_n <- ggplot(plankton_RUE_data8, aes(x = DOY, y = TotalNitrogen_unfiltered)) +
-  geom_point(alpha = 0.3) +
+  geom_point() +
   geom_smooth(method = "lm", formula = y ~ poly(x, 2), se = TRUE) +
   theme_bw() +
   labs(x = "Day of Year (DOY)", y = expression("Total Nitrogen ("*mu*"g L"^{-1}*")"))
