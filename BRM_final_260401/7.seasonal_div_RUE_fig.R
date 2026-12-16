@@ -7,7 +7,8 @@ library(tidyr)
 library(ggplot2)
 library(patchwork)
 library(tidyverse)
-
+library(purrr)
+library(broom)
 
 rm(list = ls())
 #------------------------------------------------------------------------------
@@ -237,35 +238,169 @@ RUE_long_region <- RUE_metrics_region %>%
 RUE_long_region$region <- factor(RUE_long_region$region, levels = c("Bothnian Bay", "Bothnian Sea",
                                                                 "Gulf of Finland", "Baltic Proper"))
 
-RUE_region_plot <- ggplot(
-  RUE_long_region,
-  aes(
-    x = DOY,
-    y = Z_score,
-    color = RUE_metric
+
+# Fit models for each region and metric
+model_comparison <- RUE_long_region %>%
+  filter(!is.na(Z_score), !is.na(DOY)) %>%
+  group_by(region, RUE_metric) %>%
+  group_modify(~ {
+    
+    data <- .x
+    
+    # Fit different polynomial models
+    models <- list(
+      linear = lm(Z_score ~ DOY, data = data),
+      quadratic = lm(Z_score ~ poly(DOY, 2), data = data),
+      cubic = lm(Z_score ~ poly(DOY, 3), data = data),
+      quartic = lm(Z_score ~ poly(DOY, 4), data = data)
+    )
+    
+    tibble(
+      Model = names(models),
+      AIC = map_dbl(models, AIC),
+      R2 = map_dbl(models, ~ summary(.x)$r.squared)
+    )
+  }) %>%
+  ungroup()
+
+# Select model with lowest AIC
+best_models <- model_comparison %>%
+  group_by(region, RUE_metric) %>%
+  slice_min(AIC, n = 1, with_ties = FALSE) %>%
+  ungroup()
+
+best_models
+
+# Function to fit the selected model
+fit_selected_model <- function(data, model_type) {
+  
+  formula <- switch(
+    model_type,
+    linear = Z_score ~ DOY,
+    quadratic = Z_score ~ poly(DOY, 2),
+    cubic = Z_score ~ poly(DOY, 3),
+    quartic = Z_score ~ poly(DOY, 4)
   )
-) +
-  geom_point(alpha = 0.5, size = 1.5) +
-  geom_smooth(
-    method = "loess",
-    se = TRUE,
-    linewidth = 0.8
+  
+  lm(formula, data = data)
+}
+
+# Generate predictions for each region and metric
+RUE_predictions <- RUE_long_region %>%
+  filter(!is.na(Z_score), !is.na(DOY)) %>%
+  group_by(region, RUE_metric) %>%
+  group_modify(~ {
+    
+    # Identify the selected model
+    selected_model <- best_models %>%
+      filter(
+        region == .y$region,
+        RUE_metric == .y$RUE_metric
+      ) %>%
+      pull(Model)
+    
+    # Fit model
+    model <- fit_selected_model(.x, selected_model)
+    
+    # Prediction data
+    new_data <- data.frame(
+      DOY = seq(
+        min(.x$DOY),
+        max(.x$DOY),
+        length.out = 200
+      )
+    )
+    
+    predictions <- predict(
+      model,
+      newdata = new_data,
+      interval = "confidence"
+    )
+    
+    bind_cols(
+      new_data,
+      as.data.frame(predictions)
+    )
+  }) %>%
+  ungroup()
+
+RUE_region_plot <- ggplot() +
+  
+  # Original observations
+  geom_point(
+    data = RUE_long_region,
+    aes(
+      x = DOY,
+      y = Z_score,
+      color = RUE_metric
+    ),
+    alpha = 0.4,
+    size = 1.3
   ) +
+  
+  # Confidence intervals
+  geom_ribbon(
+    data = RUE_predictions,
+    aes(
+      x = DOY,
+      ymin = lwr,
+      ymax = upr,
+      fill = RUE_metric,
+      group = RUE_metric
+    ),
+    alpha = 0.15,
+    color = NA
+  ) +
+  
+  # Selected model fits
+  geom_line(
+    data = RUE_predictions,
+    aes(
+      x = DOY,
+      y = fit,
+      color = RUE_metric,
+      group = RUE_metric
+    ),
+    linewidth = 1.1
+  ) +
+  
   scale_color_manual(
     values = c(
       RUE_B_P = "green4",
       RUE_B_N = "springgreen2",
       RUE_zooplankton = "purple3"
+    ),
+    labels = c(
+      RUE_B_P = "Phytoplankton RUE per P",
+      RUE_B_N = "Phytoplankton RUE per N",
+      RUE_zooplankton = "RUE Zooplankton"
     )
   ) +
-  ylim(-2.5, 5) +
-  facet_wrap(~ region, ncol=1) +
+  
+  scale_fill_manual(
+    values = c(
+      RUE_B_P = "green4",
+      RUE_B_N = "springgreen2",
+      RUE_zooplankton = "purple3"
+    ),
+    guide = "none"
+  ) +
+  
+  facet_wrap(
+    ~ region,
+    ncol = 1
+  ) +
+  
+  coord_cartesian(ylim = c(-2.5, 5)) +
+  
   theme_bw(base_size = 12) +
+  
   labs(
     x = "Day of Year",
     y = "Standardized RUE",
     color = "RUE metric"
   ) +
+  
   theme(
     panel.grid.minor = element_blank(),
     legend.position = "none"
